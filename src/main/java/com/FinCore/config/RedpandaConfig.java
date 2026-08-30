@@ -1,0 +1,84 @@
+//package com.FinCore.config;
+//
+//import org.apache.kafka.clients.CommonClientConfigs;
+//import org.apache.kafka.clients.admin.AdminClientConfig;
+//import org.apache.kafka.clients.admin.NewTopic;
+//import org.apache.kafka.clients.consumer.ConsumerConfig;
+//import org.apache.kafka.clients.producer.ProducerConfig;
+//import org.apache.kafka.common.config.SaslConfigs;
+//import org.apache.kafka.common.serialization.StringDeserializer;
+//import org.apache.kafka.common.serialization.StringSerializer;
+//import org.springframework.beans.factory.annotation.Value;
+//import org.springframework.context.annotation.Bean;
+//import org.springframework.context.annotation.Configuration;
+//import org.springframework.kafka.config.ConcurrentKafkaListenerContainerFactory;
+//import org.springframework.kafka.core.*;
+//
+//import java.util.HashMap;
+//import java.util.Map;
+//
+////This class is created for Redpanda kafka server
+//@Configuration
+//public class RedpandaConfig {
+//
+//    @Value("${spring.kafka.bootstrap-servers}")
+//    private String bootstrapServers;
+//
+//    @Value("${spring.kafka.properties.sasl.jaas.config}")
+//    private String jaasConfig;
+//
+//    @Value("${spring.kafka.properties.sasl.mechanism}")
+//    private String saslMechanism;
+//
+//    private Map<String, Object> commonSecurityConfigs() {
+//        Map<String, Object> configs = new HashMap<>();
+//        configs.put(CommonClientConfigs.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
+//        configs.put(CommonClientConfigs.SECURITY_PROTOCOL_CONFIG, "SASL_SSL");
+//        configs.put(SaslConfigs.SASL_MECHANISM, saslMechanism);
+//        configs.put(SaslConfigs.SASL_JAAS_CONFIG, jaasConfig);
+//        return configs;
+//    }
+//
+//    @Bean
+//    public KafkaAdmin kafkaAdmin() {
+//        KafkaAdmin admin = new KafkaAdmin(commonSecurityConfigs());
+//        admin.setAutoCreate(true);       // ensure auto creation is on
+//        admin.setFatalIfBrokerNotAvailable(true); // fail loudly if broker unreachable
+//        return admin;
+//    }
+//
+//    @Bean
+//    public ProducerFactory<String, String> producerFactory() {
+//        Map<String, Object> configs = commonSecurityConfigs();
+//        configs.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
+//        configs.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
+//        return new DefaultKafkaProducerFactory<>(configs);
+//    }
+//
+//    @Bean
+//    public KafkaTemplate<String, String> kafkaTemplate() {
+//        return new KafkaTemplate<>(producerFactory());
+//    }
+//
+//    @Bean
+//    public ConsumerFactory<String, String> consumerFactory() {
+//        Map<String, Object> configs = commonSecurityConfigs();
+//        configs.put(ConsumerConfig.GROUP_ID_CONFIG, "fincore-group");
+//        configs.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
+//        configs.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
+//        configs.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
+//        return new DefaultKafkaConsumerFactory<>(configs);
+//    }
+//
+//    @Bean
+//    public ConcurrentKafkaListenerContainerFactory<String, String> kafkaListenerContainerFactory() {
+//        ConcurrentKafkaListenerContainerFactory<String, String> factory = new ConcurrentKafkaListenerContainerFactory<>();
+//        factory.setConsumerFactory(consumerFactory());
+//        return factory;
+//    }
+//
+//    @Bean
+//    public NewTopic demoTopic() {
+//        return new NewTopic("demo-topic", 1, (short) 1);
+//    }
+//}
